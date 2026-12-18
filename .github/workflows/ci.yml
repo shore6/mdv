@@ -36,8 +36,6 @@ jobs:
   windows:
     name: Windows x64 (build, test, smoke test)
     runs-on: windows-latest
-    permissions:
-      contents: write # temporary: preview upload from development branches
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -66,16 +64,6 @@ jobs:
           name: smoke-test-results
           path: ${{ runner.temp }}/smoke
           if-no-files-found: ignore
-      - name: Upload preview (development branches only)
-        if: always() && startsWith(github.ref, 'refs/heads/claude/')
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          $zip = Join-Path $env:RUNNER_TEMP 'preview.zip'
-          Compress-Archive -Path "$env:RUNNER_TEMP/smoke/*" -DestinationPath $zip -Force
-          gh release create "ci-preview-$env:GITHUB_RUN_ID" $zip --draft --target $env:GITHUB_SHA `
-            --title 'CI preview (temporary)' --notes 'Temporary output of a CI run; to be deleted.'
 
   windows-arm64:
     name: Windows ARM64 (build)
