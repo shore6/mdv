@@ -17,7 +17,6 @@ tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
 webview2-com = "0.39"
 windows = "0.62"
 windows-core = "0.62"
-base64 = "0.22"
 embed-resource = "3"
 
 [profile.release]
