@@ -1,0 +1,14 @@
+[package]
+name = "mdv-core"
+description = "Shared rendering core for the mdv Markdown viewer and the mdv-pdf exporter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+comrak.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Globalization"] }

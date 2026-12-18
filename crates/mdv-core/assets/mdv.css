@@ -1,0 +1,838 @@
+/* mdv — Markdown viewer stylesheet.
+ *
+ * Themes are sets of custom properties selected by <html data-theme="…">.
+ * Customise by putting a style.css next to mdv's settings (see README), e.g.
+ *   :root { --mdv-font-size: 16px; --mdv-max-width: 1000px; }
+ */
+
+:root {
+  --mdv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Yu Gothic UI", "Meiryo UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif,
+    "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+  --mdv-mono: "Cascadia Mono", Consolas, "SF Mono", Menlo, Monaco, "DejaVu Sans Mono", "Liberation Mono",
+    "BIZ UDGothic", "Yu Gothic UI", "Noto Sans Mono CJK JP", monospace;
+  --mdv-font-size: 15px;
+  --mdv-line-height: 1.7;
+  --mdv-max-width: 900px;
+  --mdv-pad-x: 44px;
+  --mdv-pad-top: 36px;
+}
+
+/* theme:light */
+:root, :root[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --fg-muted: #59636e;
+  --fg-subtle: #8c959f;
+  --border: #d8dee4;
+  --border-strong: #8c959f;
+  --link: #0969da;
+  --accent: #0969da;
+  --selection: rgba(9, 105, 218, 0.18);
+  --code-fg: #1f2328;
+  --code-bg: rgba(129, 139, 152, 0.15);
+  --pre-fg: #1f2328;
+  --pre-bg: #f6f8fa;
+  --pre-border: #e4e8ec;
+  --quote-fg: #59636e;
+  --quote-bg: rgba(9, 105, 218, 0.035);
+  --quote-border: #c8d1da;
+  --row-hover: rgba(129, 139, 152, 0.08);
+  --kbd-bg: #f6f8fa;
+  --kbd-border: #d1d9e0;
+  --mark-bg: #fff3b0;
+  --target-bg: rgba(255, 223, 93, 0.35);
+  --tool-bg: rgba(255, 255, 255, 0.9);
+  --shadow: 0 8px 24px rgba(31, 35, 40, 0.14);
+  --alert-note: #0969da;
+  --alert-tip: #1a7f37;
+  --alert-important: #8250df;
+  --alert-warning: #9a6700;
+  --alert-caution: #d1242f;
+  /* syntax */
+  --hl-keyword: #cf222e;
+  --hl-string: #0a3069;
+  --hl-number: #0550ae;
+  --hl-comment: #6e7781;
+  --hl-function: #8250df;
+  --hl-type: #953800;
+  --hl-attr: #0550ae;
+  --hl-variable: #953800;
+  --hl-tag: #116329;
+  --hl-meta: #6e7781;
+  --hl-regexp: #116329;
+  --hl-section: #0550ae;
+  --hl-add-fg: #116329;
+  --hl-add-bg: #dafbe1;
+  --hl-del-fg: #82071e;
+  --hl-del-bg: #ffebe9;
+  color-scheme: light;
+}
+
+/* theme:dark */
+:root[data-theme="dark"] {
+  --bg: #1f1f1f;
+  --fg: #d4d4d4;
+  --fg-muted: #a0a0a0;
+  --fg-subtle: #767676;
+  --border: #3a3a3a;
+  --border-strong: #7a7a7a;
+  --link: #4daafc;
+  --accent: #3794ff;
+  --selection: rgba(38, 79, 120, 0.9);
+  --code-fg: #d7ba7d;
+  --code-bg: rgba(255, 255, 255, 0.08);
+  --pre-fg: #d4d4d4;
+  --pre-bg: #181818;
+  --pre-border: #303030;
+  --quote-fg: #a8a8a8;
+  --quote-bg: rgba(255, 255, 255, 0.03);
+  --quote-border: #4a4a4a;
+  --row-hover: rgba(255, 255, 255, 0.04);
+  --kbd-bg: #2a2a2a;
+  --kbd-border: #4a4a4a;
+  --mark-bg: rgba(210, 153, 34, 0.4);
+  --target-bg: rgba(210, 153, 34, 0.25);
+  --tool-bg: rgba(40, 40, 40, 0.92);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --alert-note: #4493f8;
+  --alert-tip: #3fb950;
+  --alert-important: #ab7df8;
+  --alert-warning: #d29922;
+  --alert-caution: #f85149;
+  --hl-keyword: #569cd6;
+  --hl-string: #ce9178;
+  --hl-number: #b5cea8;
+  --hl-comment: #6a9955;
+  --hl-function: #dcdcaa;
+  --hl-type: #4ec9b0;
+  --hl-attr: #9cdcfe;
+  --hl-variable: #9cdcfe;
+  --hl-tag: #569cd6;
+  --hl-meta: #c586c0;
+  --hl-regexp: #d16969;
+  --hl-section: #569cd6;
+  --hl-add-fg: #b5cea8;
+  --hl-add-bg: rgba(46, 160, 67, 0.18);
+  --hl-del-fg: #f48771;
+  --hl-del-bg: rgba(248, 81, 73, 0.18);
+  color-scheme: dark;
+}
+
+/* theme:blue */
+:root[data-theme="blue"] {
+  --bg: #002451;
+  --fg: #ffffff;
+  --fg-muted: #a9bbd8;
+  --fg-subtle: #7285b7;
+  --border: rgba(255, 255, 255, 0.18);
+  --border-strong: rgba(255, 255, 255, 0.69);
+  --link: #8ec5ff;
+  --accent: #6db3ff;
+  --selection: rgba(0, 85, 170, 0.9);
+  --code-fg: #ffd98a;
+  --code-bg: rgba(255, 255, 255, 0.1);
+  --pre-fg: #ffffff;
+  --pre-bg: #001a3c;
+  --pre-border: rgba(255, 255, 255, 0.1);
+  --quote-fg: #bfcde4;
+  --quote-bg: rgba(255, 255, 255, 0.04);
+  --quote-border: rgba(187, 218, 255, 0.45);
+  --row-hover: rgba(255, 255, 255, 0.05);
+  --kbd-bg: #00346e;
+  --kbd-border: rgba(255, 255, 255, 0.3);
+  --mark-bg: rgba(255, 197, 143, 0.4);
+  --target-bg: rgba(255, 238, 173, 0.2);
+  --tool-bg: rgba(0, 28, 64, 0.94);
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --alert-note: #8ec5ff;
+  --alert-tip: #d1f1a9;
+  --alert-important: #ebbbff;
+  --alert-warning: #ffc58f;
+  --alert-caution: #ff9da4;
+  --hl-keyword: #ebbbff;
+  --hl-string: #d1f1a9;
+  --hl-number: #ffc58f;
+  --hl-comment: #7285b7;
+  --hl-function: #bbdaff;
+  --hl-type: #ffeead;
+  --hl-attr: #ffc58f;
+  --hl-variable: #ff9da4;
+  --hl-tag: #ff9da4;
+  --hl-meta: #99ffff;
+  --hl-regexp: #99ffff;
+  --hl-section: #bbdaff;
+  --hl-add-fg: #d1f1a9;
+  --hl-add-bg: rgba(209, 241, 169, 0.12);
+  --hl-del-fg: #ff9da4;
+  --hl-del-bg: rgba(255, 157, 164, 0.14);
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- base */
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mdv-font);
+  font-size: var(--mdv-font-size);
+  line-height: var(--mdv-line-height);
+  overflow-wrap: break-word;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+.markdown-body {
+  box-sizing: border-box;
+  max-width: calc(var(--mdv-max-width) + 2 * var(--mdv-pad-x));
+  margin: 0 auto;
+  padding: var(--mdv-pad-top) var(--mdv-pad-x) 72px;
+}
+
+html.wide .markdown-body {
+  max-width: none;
+}
+
+@media (max-width: 800px) {
+  :root { --mdv-pad-x: 28px; --mdv-pad-top: 24px; }
+}
+
+@media (max-width: 520px) {
+  :root { --mdv-pad-x: 16px; --mdv-pad-top: 16px; }
+}
+
+.markdown-body > :first-child { margin-top: 0 !important; }
+.markdown-body > :last-child { margin-bottom: 0 !important; }
+
+/* :where() keeps this at the specificity of `.markdown-body` alone, so the
+   more specific spacing rules below (lists, quotes, alerts) win. */
+.markdown-body :where(p, blockquote, ul, ol, dl, table, pre, details, figure, .mdv-code, .markdown-alert) {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+/* ------------------------------------------------------------ headings */
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  margin: 1.6em 0 0.7em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.markdown-body h1 {
+  font-size: 2em;
+  margin-top: 1.1em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown-body h2 {
+  font-size: 1.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.markdown-body h3 { font-size: 1.25em; }
+.markdown-body h4 { font-size: 1em; }
+.markdown-body h5 { font-size: 0.875em; }
+.markdown-body h6 { font-size: 0.85em; color: var(--fg-muted); }
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) code {
+  font-size: 0.85em;
+}
+
+.markdown-body .anchor {
+  position: absolute;
+  top: 0;
+  left: -1.15em;
+  width: 1.15em;
+  color: var(--fg-subtle);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.markdown-body .anchor::before {
+  content: "#";
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6):hover .anchor {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------- inline */
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+strong, b { font-weight: 600; }
+
+del { color: var(--fg-muted); }
+
+mark {
+  background: var(--mark-bg);
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 3px;
+}
+
+sup, sub { line-height: 0; }
+
+abbr[title] { text-decoration: underline dotted; cursor: help; }
+
+kbd {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  font: 0.8em/1.4 var(--mdv-mono);
+  color: var(--fg);
+  vertical-align: 0.1em;
+  background: var(--kbd-bg);
+  border: 1px solid var(--kbd-border);
+  border-radius: 6px;
+  box-shadow: inset 0 -1px 0 var(--kbd-border);
+}
+
+code, samp, tt {
+  font-family: var(--mdv-mono);
+}
+
+.markdown-body :not(pre) > code {
+  font-size: 0.875em;
+  padding: 0.15em 0.4em;
+  margin: 0 0.05em;
+  color: var(--code-fg);
+  background: var(--code-bg);
+  border-radius: 5px;
+  white-space: break-spaces;
+}
+
+/* ---------------------------------------------------------------- blocks */
+
+hr {
+  height: 1px;
+  margin: 28px 0;
+  padding: 0;
+  border: 0;
+  background: var(--border);
+}
+
+.markdown-body :is(ul, ol) {
+  padding-left: 2em;
+}
+
+.markdown-body :is(ul, ol) :is(ul, ol) {
+  margin-top: 0.25em;
+  margin-bottom: 0;
+}
+
+.markdown-body li + li {
+  margin-top: 0.25em;
+}
+
+.markdown-body li > p {
+  margin-top: 0.6em;
+  margin-bottom: 0.6em;
+}
+
+.markdown-body ul ul { list-style-type: circle; }
+.markdown-body ul ul ul { list-style-type: square; }
+.markdown-body ol ol { list-style-type: lower-alpha; }
+.markdown-body ol ol ol { list-style-type: lower-roman; }
+
+.markdown-body ul > li::marker {
+  color: var(--fg-muted);
+}
+
+.markdown-body .contains-task-list {
+  padding-left: 1.6em;
+}
+
+.markdown-body .task-list-item {
+  list-style-type: none;
+}
+
+.markdown-body .task-list-item-checkbox {
+  appearance: none;
+  position: relative;
+  top: 0.12em;
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.45em 0 -1.55em;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 4px;
+  background: transparent center / 75% no-repeat;
+  vertical-align: baseline;
+}
+
+.markdown-body .task-list-item-checkbox:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E");
+}
+
+.markdown-body dl dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.markdown-body dl dd {
+  margin: 0 0 12px 1.5em;
+}
+
+blockquote {
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.35em 1em;
+  color: var(--quote-fg);
+  background: var(--quote-bg);
+  border-left: 4px solid var(--quote-border);
+  border-radius: 0 6px 6px 0;
+}
+
+blockquote > :last-child { margin-bottom: 0; }
+
+img, video {
+  max-width: 100%;
+  box-sizing: content-box;
+}
+
+img[align="right"] { padding-left: 20px; }
+img[align="left"] { padding-right: 20px; }
+
+figure { margin-left: 0; margin-right: 0; }
+figcaption { color: var(--fg-muted); font-size: 0.9em; text-align: center; }
+
+details > summary {
+  cursor: pointer;
+}
+
+details[open] > summary {
+  margin-bottom: 8px;
+}
+
+/* --------------------------------------------------------------- tables */
+
+.markdown-body table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 6px 13px;
+}
+
+.markdown-body th {
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-strong);
+  /* Header labels wrap at spaces only ("ニーモニック" stays in one piece);
+     a table that no longer fits scrolls sideways instead. */
+  word-break: keep-all;
+}
+
+.markdown-body th:not([align]) {
+  text-align: start;
+}
+
+.markdown-body tbody tr + tr > td,
+.markdown-body tbody tr + tr > th {
+  border-top: 1px solid var(--border);
+}
+
+.markdown-body tbody tr:hover {
+  background: var(--row-hover);
+}
+
+.markdown-body table img {
+  background-color: transparent;
+}
+
+/* ----------------------------------------------------------------- code */
+
+.markdown-body pre {
+  font-size: 0.875em;
+  line-height: 1.55;
+  color: var(--pre-fg);
+  background: var(--pre-bg);
+  border: 1px solid var(--pre-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  overflow: auto;
+  tab-size: 4;
+}
+
+.markdown-body pre > code {
+  font-size: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.mdv-code {
+  position: relative;
+}
+
+.mdv-code > pre {
+  margin: 0 !important;
+}
+
+.mdv-code-tools {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.mdv-code:hover .mdv-code-tools,
+.mdv-code-tools:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mdv-code-lang {
+  font: 11px/1 var(--mdv-font);
+  letter-spacing: 0.02em;
+  color: var(--fg-subtle);
+  text-transform: lowercase;
+  user-select: none;
+}
+
+.mdv-copy {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: var(--fg-muted);
+  background: var(--tool-bg);
+  border: 1px solid var(--pre-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mdv-copy:hover { color: var(--fg); border-color: var(--border-strong); }
+
+.mdv-copy::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: var(--mdv-icon-copy) center / contain no-repeat;
+  mask: var(--mdv-icon-copy) center / contain no-repeat;
+}
+
+.mdv-copy.copied { color: var(--alert-tip); border-color: var(--alert-tip); }
+.mdv-copy.copied::before { -webkit-mask-image: var(--mdv-icon-check); mask-image: var(--mdv-icon-check); }
+
+:root {
+  --mdv-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='5.25' y='5.25' width='8.5' height='8.5' rx='1.75' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M10.75 3.5V3.25A1.75 1.75 0 0 0 9 1.5H3.25A1.75 1.75 0 0 0 1.5 3.25V9A1.75 1.75 0 0 0 3.25 10.75h.25' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E");
+  --mdv-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.75 8.75l3.5 3.5 7-8' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------- syntax highlighting */
+
+.hljs-keyword, .hljs-meta .hljs-keyword, .hljs-template-tag, .hljs-literal, .hljs-doctag,
+.hljs-variable.language_, .hljs-selector-tag { color: var(--hl-keyword); }
+.hljs-string, .hljs-meta .hljs-string, .hljs-char.escape_, .hljs-template-variable { color: var(--hl-string); }
+.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-link { color: var(--hl-number); }
+.hljs-comment, .hljs-quote { color: var(--hl-comment); font-style: italic; }
+.hljs-title.function_, .hljs-title, .hljs-function .hljs-title { color: var(--hl-function); }
+.hljs-title.class_, .hljs-title.class_.inherited__, .hljs-type, .hljs-built_in, .hljs-class .hljs-title { color: var(--hl-type); }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-params, .hljs-selector-attr,
+.hljs-selector-class, .hljs-selector-id, .hljs-selector-pseudo { color: var(--hl-attr); }
+.hljs-variable, .hljs-subst { color: var(--hl-variable); }
+.hljs-name, .hljs-tag { color: var(--hl-tag); }
+.hljs-meta, .hljs-meta .hljs-meta { color: var(--hl-meta); }
+.hljs-regexp { color: var(--hl-regexp); }
+.hljs-section { color: var(--hl-section); font-weight: 600; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 600; }
+.hljs-operator, .hljs-punctuation { color: inherit; }
+.hljs-addition { color: var(--hl-add-fg); background: var(--hl-add-bg); display: inline-block; width: 100%; }
+.hljs-deletion { color: var(--hl-del-fg); background: var(--hl-del-bg); display: inline-block; width: 100%; }
+
+/* --------------------------------------------------------------- alerts */
+
+.markdown-alert {
+  --alert: var(--alert-note);
+  padding: 0.5em 1em;
+  border-left: 4px solid var(--alert);
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--alert) 7%, transparent);
+}
+
+.markdown-alert > :last-child { margin-bottom: 0; }
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-bottom: 0.25em;
+  font-weight: 600;
+  color: var(--alert);
+}
+
+.markdown-alert .markdown-alert-title::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  -webkit-mask: var(--alert-icon) center / contain no-repeat;
+  mask: var(--alert-icon) center / contain no-repeat;
+}
+
+.markdown-alert-note {
+  --alert: var(--alert-note);
+  --alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='black' stroke-width='1.5'/%3E%3Cpath d='M8 7.25v4' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='4.9' r='1' fill='black'/%3E%3C/svg%3E");
+}
+
+.markdown-alert-tip {
+  --alert: var(--alert-tip);
+  --alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.6 10.6C4.4 9.7 3.75 8.4 3.75 7a4.25 4.25 0 1 1 8.5 0c0 1.4-.65 2.7-1.85 3.6-.4.3-.65.75-.65 1.25V12h-3.5v-.15c0-.5-.25-.95-.65-1.25z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M6.25 14.25h3.5' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.markdown-alert-important {
+  --alert: var(--alert-important);
+  --alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.75 1.75h10.5c.55 0 1 .45 1 1v7.5c0 .55-.45 1-1 1H8.5l-3.25 2.75V11.25h-2.5c-.55 0-1-.45-1-1v-7.5c0-.55.45-1 1-1z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M8 4.25v3' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='9.25' r='.95' fill='black'/%3E%3C/svg%3E");
+}
+
+.markdown-alert-warning {
+  --alert: var(--alert-warning);
+  --alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M7.13 2.25a1 1 0 0 1 1.74 0l5.9 10.25a1 1 0 0 1-.87 1.5H2.1a1 1 0 0 1-.87-1.5z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M8 6v3.25' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='11.5' r='.95' fill='black'/%3E%3C/svg%3E");
+}
+
+.markdown-alert-caution {
+  --alert: var(--alert-caution);
+  --alert-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.4 1.75h5.2l3.65 3.65v5.2l-3.65 3.65H5.4L1.75 10.6V5.4z' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M8 4.75v3.5' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='10.75' r='.95' fill='black'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------ footnotes */
+
+.markdown-body .footnotes {
+  margin-top: 40px;
+  padding-top: 16px;
+  font-size: 0.875em;
+  color: var(--fg-muted);
+  border-top: 1px solid var(--border);
+}
+
+.markdown-body .footnotes ol {
+  padding-left: 1.5em;
+}
+
+.markdown-body .footnotes li:target,
+.markdown-body :target > .footnote-ref {
+  background: var(--target-bg);
+  border-radius: 4px;
+}
+
+.markdown-body .footnote-backref {
+  font-family: var(--mdv-font);
+}
+
+/* ----------------------------------------------------------------- math */
+
+.markdown-body .katex-display {
+  margin: 0.8em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.markdown-body .katex {
+  font-size: 1.12em;
+}
+
+.markdown-body [data-math-style]:not(.katex):not(.mdv-math) {
+  font-family: var(--mdv-mono);
+}
+
+/* ----------------------------------------------------- viewer overlays */
+
+.mdv-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 10;
+  padding: 7px 16px;
+  font: 13px/1.4 var(--mdv-font);
+  color: var(--fg);
+  background: var(--tool-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  transform: translate(-50%, 8px);
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.mdv-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.mdv-help {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.mdv-help-card {
+  max-width: min(520px, calc(100vw - 40px));
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 20px 26px;
+  font: 14px/1.6 var(--mdv-font);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.mdv-help-card h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  border: 0;
+  padding: 0;
+}
+
+.mdv-help-card table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.mdv-help-card td {
+  padding: 3px 0;
+  vertical-align: top;
+}
+
+.mdv-help-card td:first-child {
+  width: 40%;
+  padding-right: 16px;
+  white-space: nowrap;
+}
+
+.mdv-error {
+  margin-top: 12vh;
+  text-align: center;
+}
+
+.mdv-error h1 {
+  border: 0;
+}
+
+.mdv-error code {
+  font-size: 0.85em;
+  word-break: break-all;
+}
+
+/* ---------------------------------------------------------------- print */
+
+@media print {
+  /* Paint the page margins in the theme colour too (dark and blue PDFs). */
+  @page {
+    background: var(--bg);
+  }
+
+  :root {
+    --mdv-font-size: 10.5pt;
+    --mdv-line-height: 1.6;
+  }
+
+  html, body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .markdown-body {
+    max-width: none;
+    padding: 0;
+  }
+
+  .markdown-body pre,
+  .markdown-body pre > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .markdown-body pre {
+    overflow: visible;
+  }
+
+  .markdown-body table {
+    display: table;
+    width: auto;
+    overflow: visible;
+  }
+
+  .markdown-body tbody tr:hover {
+    background: none;
+  }
+
+  .markdown-body :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid-page;
+    break-inside: avoid;
+  }
+
+  .markdown-body :is(pre, blockquote, tr, img, figure, .markdown-alert, .katex-display) {
+    break-inside: avoid;
+  }
+
+  .markdown-body thead {
+    display: table-header-group;
+  }
+
+  .markdown-body .anchor,
+  .mdv-code-tools,
+  .mdv-toast,
+  .mdv-help {
+    display: none !important;
+  }
+}

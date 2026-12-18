@@ -1,0 +1,32 @@
+[workspace]
+resolver = "2"
+members = ["crates/mdv-core", "crates/mdv", "crates/mdv-pdf"]
+default-members = ["crates/mdv-core", "crates/mdv", "crates/mdv-pdf"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.92"
+repository = "https://github.com/shore6/mdv"
+
+[workspace.dependencies]
+mdv-core = { path = "crates/mdv-core" }
+comrak = { version = "1.4", default-features = false, features = ["shortcodes"] }
+wry = { version = "0.58", default-features = false, features = ["os-webview"] }
+tao = { version = "0.38", default-features = false, features = ["rwh_06"] }
+webview2-com = "0.39"
+windows = "0.62"
+windows-core = "0.62"
+base64 = "0.22"
+embed-resource = "3"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Keep debug builds reasonably fast when rendering big documents.
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,21 @@
+[package]
+name = "mdv-pdf"
+description = "Export Markdown to PDF or standalone HTML, rendered like the mdv viewer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+mdv-core.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+tao.workspace = true
+wry.workspace = true
+webview2-com.workspace = true
+windows-core.workspace = true
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+
+[build-dependencies]
+embed-resource.workspace = true
