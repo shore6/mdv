@@ -150,6 +150,55 @@ $state = Join-Path $env:LOCALAPPDATA 'mdv\state.txt'
 if (Test-Path $state) { Note "closing saved the window state: $((Get-Content $state) -join ', ')" }
 else { Fail 'closing the window did not save its state' }
 
+# ---------------------------------------------- screenshots of the real window
+# Whole windows (title bar included) as a user sees them, one per theme.
+Add-Type -AssemblyName System.Drawing
+Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class MdvWindow {
+    [StructLayout(LayoutKind.Sequential)]
+    public struct RECT { public int Left, Top, Right, Bottom; }
+    [DllImport("dwmapi.dll")]
+    public static extern int DwmGetWindowAttribute(IntPtr hwnd, int attribute, out RECT rect, int size);
+    [DllImport("user32.dll")]
+    public static extern bool SetForegroundWindow(IntPtr hwnd);
+}
+'@
+$showcase = Join-Path $Out 'showcase.md'
+Copy-Item (Join-Path $root 'docs\showcase.md') $showcase
+foreach ($theme in 'blue', 'light', 'dark') {
+    $before = @(Get-Process mdv -ErrorAction SilentlyContinue | ForEach-Object Id)
+    $null = Invoke-Exe $mdv @('--theme', $theme, $showcase) 15000
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    $win = $null
+    while (-not $win -and $sw.ElapsedMilliseconds -lt 30000) {
+        Start-Sleep -Milliseconds 50
+        $win = Get-Windows $before | Select-Object -First 1
+    }
+    if (-not $win) { Fail "window screenshot ($theme): no window appeared"; continue }
+    Start-Sleep -Seconds 2 # let the page render
+    try {
+        $null = [MdvWindow]::SetForegroundWindow($win.MainWindowHandle)
+        Start-Sleep -Milliseconds 300
+        $rect = [MdvWindow+RECT]::new()
+        # DWMWA_EXTENDED_FRAME_BOUNDS: the visible frame, without the shadow.
+        $null = [MdvWindow]::DwmGetWindowAttribute($win.MainWindowHandle, 9, [ref]$rect, 16)
+        $size = [Drawing.Size]::new($rect.Right - $rect.Left, $rect.Bottom - $rect.Top)
+        $bitmap = [Drawing.Bitmap]::new($size.Width, $size.Height)
+        $graphics = [Drawing.Graphics]::FromImage($bitmap)
+        $graphics.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $size)
+        $bitmap.Save((Join-Path $Out "window-$theme.png"), [Drawing.Imaging.ImageFormat]::Png)
+        $graphics.Dispose()
+        $bitmap.Dispose()
+        Note "window screenshot ($theme): $($size.Width)x$($size.Height)"
+    } catch {
+        Write-Host "::warning::window screenshot ($theme) failed: $_"
+    }
+    $null = $win.CloseMainWindow()
+    if (-not $win.WaitForExit(10000)) { $win.Kill(); Fail "window ($theme) ignored WM_CLOSE" }
+}
+
 # ------------------------------------------------------------------ PDF / HTML
 $pdfDir = Join-Path $Out 'pdf'
 New-Item -ItemType Directory -Force $pdfDir | Out-Null
