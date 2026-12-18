@@ -160,11 +160,11 @@ Markdown 内の HTML はそのまま表示しますが、`<script>` やイベン
 ## mdv-pdf — PDF / HTML への書き出し
 
 ```powershell
-mdv-pdf notes.md                              # notes.pdf を同じフォルダに作成 (A4・ライト)
-mdv-pdf notes.md -o 提出用.pdf -p B5 -l      # B5 横
-mdv-pdf notes.md -t blue -m 10mm             # ブルーテーマ、余白 10mm
-mdv-pdf a.md b.md docs -o out                # まとめて out フォルダへ (フォルダは README)
-mdv-pdf --html notes.md                       # 画像やフォントを埋め込んだ単一の HTML
+mdv-pdf notes.md                         # notes.pdf を同じフォルダに作成 (A4・ライト)
+mdv-pdf notes.md -o 提出用.pdf -p B5 -l  # B5 横
+mdv-pdf notes.md -t blue -m 10mm         # ブルーテーマ、余白 10mm
+mdv-pdf a.md b.md docs -o out            # まとめて out フォルダへ (フォルダは README)
+mdv-pdf --html notes.md                  # 画像やフォントを埋め込んだ単一の HTML
 ```
 
 | オプション | 内容 |
