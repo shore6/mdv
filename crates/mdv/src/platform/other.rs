@@ -49,4 +49,8 @@ pub fn system_prefers_dark() -> bool {
 
 pub fn set_title_bar(_hwnd: isize, _background: (u8, u8, u8), _text: (u8, u8, u8), _dark: bool) {}
 
+pub fn work_area(_hwnd: isize) -> Option<(i32, i32, i32, i32)> {
+    None
+}
+
 pub fn bring_to_front(_hwnd: isize) {}

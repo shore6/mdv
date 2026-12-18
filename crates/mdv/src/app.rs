@@ -9,7 +9,7 @@ use std::time::Instant;
 
 use mdv_core::server::{self, Settings, Target};
 use mdv_core::{our_url_path, paths, urlpath, Mode, Theme};
-use tao::dpi::LogicalSize;
+use tao::dpi::{LogicalSize, PhysicalPosition, PhysicalSize};
 use tao::event::{Event, StartCause, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy};
 use tao::window::{Fullscreen, Window, WindowBuilder};
@@ -101,6 +101,7 @@ pub fn run(opts: Options) -> ! {
         Err(e) => fail(&format!("cannot create a window: {e}")),
     };
     set_title_bar(&window, effective);
+    fit_on_screen(&window);
     // Show the (theme-coloured) window right away; the page follows.
     window.set_visible(true);
     if saved.maximized {
@@ -584,6 +585,32 @@ fn window_handle(window: &Window) -> Option<isize> {
 fn set_title_bar(window: &Window, theme: Theme) {
     if let Some(hwnd) = window_handle(window) {
         platform::set_title_bar(hwnd, theme.background(), theme.foreground(), theme.is_dark());
+    }
+}
+
+/// Keep the window inside the usable part of its monitor: a remembered size
+/// from a bigger screen, or the default position, could put its bottom under
+/// the taskbar.
+fn fit_on_screen(window: &Window) {
+    let Some((left, top, right, bottom)) = window_handle(window).and_then(platform::work_area) else {
+        return;
+    };
+    let Ok(pos) = window.outer_position() else {
+        return;
+    };
+    let outer = window.outer_size();
+    let (max_w, max_h) = ((right - left).max(1) as u32, (bottom - top).max(1) as u32);
+    if outer.width > max_w || outer.height > max_h {
+        let inner = window.inner_size();
+        let w = inner.width.saturating_sub(outer.width.saturating_sub(max_w));
+        let h = inner.height.saturating_sub(outer.height.saturating_sub(max_h));
+        window.set_inner_size(PhysicalSize::new(w.max(320), h.max(200)));
+    }
+    let outer = window.outer_size();
+    let x = pos.x.min(right - outer.width as i32).max(left);
+    let y = pos.y.min(bottom - outer.height as i32).max(top);
+    if (x, y) != (pos.x, pos.y) {
+        window.set_outer_position(PhysicalPosition::new(x, y));
     }
 }
 

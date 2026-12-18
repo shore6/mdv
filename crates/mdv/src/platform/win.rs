@@ -12,6 +12,7 @@ use windows::Win32::Foundation::{
 use windows::Win32::Graphics::Dwm::{
     DwmSetWindowAttribute, DWMWA_CAPTION_COLOR, DWMWA_TEXT_COLOR, DWMWA_USE_IMMERSIVE_DARK_MODE,
 };
+use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST};
 use windows::Win32::Storage::FileSystem::{
     CreateFileW, WriteFile, FILE_FLAGS_AND_ATTRIBUTES, FILE_SHARE_WRITE, OPEN_EXISTING,
 };
@@ -245,6 +246,23 @@ pub fn set_title_bar(hwnd: isize, background: (u8, u8, u8), text: (u8, u8, u8), 
         );
         let _ = DwmSetWindowAttribute(hwnd, DWMWA_TEXT_COLOR, &text as *const COLORREF as *const c_void, 4);
     }
+}
+
+/// The part of the window's monitor not taken by the taskbar, in physical
+/// pixels: (left, top, right, bottom).
+pub fn work_area(hwnd: isize) -> Option<(i32, i32, i32, i32)> {
+    let mut info = MONITORINFO {
+        cbSize: std::mem::size_of::<MONITORINFO>() as u32,
+        ..Default::default()
+    };
+    unsafe {
+        let monitor = MonitorFromWindow(HWND(hwnd as *mut c_void), MONITOR_DEFAULTTONEAREST);
+        if !GetMonitorInfoW(monitor, &mut info).as_bool() {
+            return None;
+        }
+    }
+    let r = info.rcWork;
+    Some((r.left, r.top, r.right, r.bottom))
 }
 
 pub fn bring_to_front(hwnd: isize) {
