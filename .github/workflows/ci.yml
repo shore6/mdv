@@ -28,6 +28,18 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+      - name: Check the tag against the version and CHANGELOG.md
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "mdv") | .version')
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match the version in Cargo.toml (${version})"
+            exit 1
+          fi
+          if ! grep -q "^## ${GITHUB_REF_NAME} " CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section '## ${GITHUB_REF_NAME} …'"
+            exit 1
+          fi
       - run: cargo fmt --all -- --check
       # The viewer needs WebKitGTK on Linux; it is linted and tested on Windows.
       - run: cargo clippy -p mdv-core -p mdv-pdf --all-targets -- -D warnings
@@ -84,10 +96,31 @@ jobs:
             target/aarch64-pc-windows-msvc/release/mdv-pdf.exe
           if-no-files-found: error
 
+  windows-arm64-smoke:
+    name: Windows ARM64 (smoke test)
+    needs: windows-arm64
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: mdv-windows-arm64
+          path: arm64
+      - name: Smoke test (the ARM64 build on ARM64 Windows)
+        shell: pwsh
+        run: ./ci/smoke-test.ps1 -Bin arm64 -Out "$env:RUNNER_TEMP/smoke"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-test-results-arm64
+          path: ${{ runner.temp }}/smoke
+          if-no-files-found: ignore
+
   release:
     name: Publish release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [lint, windows, windows-arm64]
+    needs: [lint, windows, windows-arm64, windows-arm64-smoke]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -104,14 +137,34 @@ jobs:
             name="mdv-${GITHUB_REF_NAME}-windows-${arch}"
             mkdir -p "pkg/${name}"
             cp dist/mdv-windows-${arch}/mdv.exe dist/mdv-windows-${arch}/mdv-pdf.exe "pkg/${name}/"
-            cp README.md THIRD_PARTY_NOTICES.txt "pkg/${name}/"
+            cp README.md CHANGELOG.md THIRD_PARTY_NOTICES.txt "pkg/${name}/"
             (cd pkg && zip -9 -r "../${name}.zip" "${name}")
           done
           sha256sum mdv-*.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt
+      - name: Release notes
+        run: |
+          set -eu
+          # This version's section of CHANGELOG.md, then downloads and checksums.
+          awk -v tag="${GITHUB_REF_NAME}" '/^## / { on = ($2 == tag); next } on { print }' CHANGELOG.md > notes.md
+          sed -e "s/@TAG@/${GITHUB_REF_NAME}/g" -e "s|@REPO@|${GITHUB_REPOSITORY}|g" >> notes.md <<'EOF'
+
+          ### ダウンロード
+
+          | ファイル | 対象 |
+          |---|---|
+          | `mdv-@TAG@-windows-x64.zip` | 一般的な Windows PC (Intel / AMD) |
+          | `mdv-@TAG@-windows-arm64.zip` | ARM 版 Windows (Snapdragon など) |
+
+          zip を展開し、`mdv.exe` と `mdv-pdf.exe` を PATH の通ったフォルダに置いてください (手順は [README](https://github.com/@REPO@#インストール))。
+          署名していない実行ファイルなので、展開する前に zip のプロパティで「許可する」にチェックするか、PowerShell で `Unblock-File` を実行してください。
+          Microsoft Edge WebView2 ランタイムが必要です (Windows 11 と更新済みの Windows 10 には入っています)。
+          EOF
+          { echo; echo 'SHA-256:'; echo; echo '```'; cat SHA256SUMS.txt; echo '```'; } >> notes.md
+          cat notes.md
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" mdv-*.zip SHA256SUMS.txt \
-            --title "mdv $GITHUB_REF_NAME" --generate-notes
+            --title "mdv $GITHUB_REF_NAME" --notes-file notes.md --verify-tag

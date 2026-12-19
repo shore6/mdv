@@ -36,7 +36,7 @@ GitHub Actions の Windows 環境 (CI) で毎回計測している値です。
 
 ### ビルド済みのファイルを使う
 
-[Releases](https://github.com/shore6/mdv/releases) の zip (`windows-x64` か `windows-arm64`) を展開し、`mdv.exe` と `mdv-pdf.exe` を PATH の通ったフォルダに置きます。
+[最新のリリース](https://github.com/shore6/mdv/releases/latest) から zip をダウンロードします (普通の PC は `windows-x64`、Snapdragon などの ARM 版 Windows は `windows-arm64`)。展開して `mdv.exe` と `mdv-pdf.exe` を PATH の通ったフォルダに置きます。
 例: PowerShell で `%LOCALAPPDATA%\Programs\mdv` に置いて PATH に追加する場合 (展開したフォルダで実行):
 
 ```powershell
@@ -207,6 +207,8 @@ pwsh ci/smoke-test.ps1   # 実際にウィンドウを開いて表示・テー�
 ```
 
 `cargo run -p mdv-core --example serve -- --port 8123` でブラウザから表示を確認できる開発用サーバーが起動します (`http://127.0.0.1:8123/<ファイルの絶対パス>`)。
+
+リリースするときは、`Cargo.toml` の `version` と [CHANGELOG.md](CHANGELOG.md) を更新してから `v0.2.0` のようなタグを push します。CI が x64 / ARM64 の両方を実機でテストし、zip とリリースノートを公開します。
 
 ## ライセンス
 
