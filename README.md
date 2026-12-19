@@ -208,7 +208,7 @@ pwsh ci/smoke-test.ps1   # 実際にウィンドウを開いて表示・テー�
 
 `cargo run -p mdv-core --example serve -- --port 8123` でブラウザから表示を確認できる開発用サーバーが起動します (`http://127.0.0.1:8123/<ファイルの絶対パス>`)。
 
-リリースするときは、`Cargo.toml` の `version` と [CHANGELOG.md](CHANGELOG.md) を更新してから `v0.2.0` のようなタグを push します。CI が x64 / ARM64 の両方を実機でテストし、zip とリリースノートを公開します。
+リリースするときは、`Cargo.toml` の `version` と [CHANGELOG.md](CHANGELOG.md) を更新してから `v0.2.0` のようなタグを push します (GitHub の画面で同じ名前のタグのリリースを作っても構いません)。CI が x64 / ARM64 の両方を実機でテストし、zip とリリースノートを公開します。
 
 ## ライセンス
 
